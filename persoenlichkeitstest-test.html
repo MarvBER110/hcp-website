@@ -1065,7 +1065,7 @@
               '<div class="done-icon" aria-hidden="true">✓</div>' +
               '<h1 style="font-size:1.7rem;">Block 2 abgeschlossen</h1>' +
               '<p style="color:var(--ink-soft);">' + greeting + ' Du hast auch den zweiten Block erfolgreich abgeschlossen.</p>' +
-              '<p style="color:var(--ink-soft); font-size:.92rem;">Noch 9 kurze Situationen, dann ist der gesamte Test geschafft.</p>' +
+              '<p style="color:var(--ink-soft); font-size:.92rem;">Noch ' + SCENARIOS.length + ' kurze Situationen, dann ist der gesamte Test geschafft.</p>' +
               '<div class="btn-row">' +
                 '<button type="button" class="btn btn--primary" id="btn-start-block3">Weiter zu Block 3</button>' +
               '</div>' +
@@ -1597,6 +1597,7 @@
     }
 
     return {
+      lang: "de",
       name: state.name || "",
       completedAt: new Date().toISOString(),
       dimensions: dimensions,

@@ -327,15 +327,21 @@ p { margin: 0; }
   margin-inline: auto;
 }
 /* doppelte Klasse schlägt die spätere .card__list-Flex-Regel */
+/* Zweispaltig als Mehrspalten-Satz statt Grid: jede Spalte laeuft fuer sich,
+   ein zweizeiliger Eintrag rechts reisst links keine Luecke mehr auf.
+   Reihenfolge laeuft alphabetisch erst links, dann rechts herunter. */
 .clients__card .clients__list {
   margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: block;
+  columns: 2;
   column-gap: clamp(28px, 4vw, 64px);
-  row-gap: 12px;
+}
+.clients__card .clients__list li {
+  break-inside: avoid;
+  margin-bottom: 12px;
 }
 @media (max-width: 720px) {
-  .clients__card .clients__list { grid-template-columns: 1fr; }
+  .clients__card .clients__list { columns: 1; }
 }
 
 /* ---- Buttons ------------------------------------------------------------- */
@@ -1095,10 +1101,11 @@ body.page-plain #positionen .job { background: var(--card); }
 .header-actions .btn--ghost { background: transparent; border-color: var(--sky); color: var(--ink); }
 .header-actions .btn--ghost:hover { background: var(--sky); border-color: var(--sky); color: #ffffff; }
 
-/* CTA-Pills im aufklappbaren Menue: nur unter 900px sichtbar, weil die
+/* CTA-Pills im aufklappbaren Menue: nur bis 1000px sichtbar (Media Query, sonst ueberschreibt
+   diese spaetere Regel die Einblendung weiter oben), weil die
    .header-actions dort ausgeblendet sind und sonst kein Weg zu den
    beiden Funnels bestuende. */
-.nav__actions { display: none; }
+@media (min-width: 1001px) { .nav__actions { display: none; } }
 
 /* ---- Hero (Startseite, Figma 01): Bild full-bleed links · Textpanel rechts */
 .hero--home {
